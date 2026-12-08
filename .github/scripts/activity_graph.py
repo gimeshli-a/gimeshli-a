@@ -14,13 +14,13 @@ import urllib.request
 from xml.sax.saxutils import escape
 
 # Colors close to the "noctis-minimus" theme used before.
-BG = "#1b2932"
-TITLE = "#c5cd3d"
-TEXT = "#5ec4ff"
-LINE = "#c5cd3d"
-POINT = "#5ec4ff"
-AREA = "#c5cd3d"
-GRID = "#2c4352"
+BG = "#0d1117"
+TITLE = "#00fff7"
+TEXT = "#8b949e"
+LINE = "#00fff7"
+POINT = "#ff003c"
+AREA = "#00fff7"
+GRID = "#1f2a33"
 
 W, H = 1200, 420
 PAD_L, PAD_R, PAD_T, PAD_B = 70, 30, 70, 70
@@ -104,7 +104,7 @@ def render(login: str, series) -> str:
         f'font-family="Segoe UI, Ubuntu, sans-serif" role="img" aria-label="Contribution graph">',
         f'<rect width="{W}" height="{H}" rx="{RADIUS}" fill="{BG}"/>',
         f'<text x="{W / 2}" y="40" text-anchor="middle" font-size="22" fill="{TITLE}">'
-        f"{escape(login)}'s Contribution Graph</text>",
+        f"{escape(os.environ.get('GRAPH_TITLE') or login + chr(39) + 's Contribution Graph')}</text>",
     ]
     # horizontal grid + y labels
     ticks = 4
