@@ -17,37 +17,67 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      USER_NAME: gimeshli-a
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Create assets folder
         run: mkdir -p assets
 
+      # Every step below keeps the previous SVG if generation/download fails,
+      # so a broken external service never overwrites a working image.
+
       - name: Download Streak Stats
         run: |
-          # -f: on HTTP errors keep the previous SVG instead of saving an error page
-          curl -sf "https://streak-stats.demolab.com?user=gimeshli-a&locale=en&mode=daily&theme=dracula&hide_border=false&border_radius=5&order=3" -o /tmp/streak.svg \
+          curl -sf "https://streak-stats.demolab.com?user=${USER_NAME}&locale=en&mode=daily&hide_border=false&border_radius=8&background=0D1117&border=1F2A33&stroke=1F2A33&ring=00FFF7&fire=FF003C&currStreakNum=00FFF7&sideNums=E6EDF3&currStreakLabel=00FFF7&sideLabels=8B949E&dates=8B949E" -o /tmp/streak.svg \
             && grep -q "<svg" /tmp/streak.svg && mv /tmp/streak.svg assets/streak-stats.svg \
             || echo "::warning::streak-stats download failed, keeping previous file"
 
       - name: Generate Activity Graph
-        # github-readme-activity-graph.vercel.app is disabled (HTTP 402), so render it ourselves
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GRAPH_TITLE: 'Contributions · last 31 days'
         run: |
-          python3 .github/scripts/activity_graph.py gimeshli-a assets/activity-graph.svg 31 \
+          python3 .github/scripts/activity_graph.py "$USER_NAME" assets/activity-graph.svg 31 \
             || echo "::warning::activity graph generation failed, keeping previous file"
 
-      - name: Download Profile Details (Alternative to Readme Stats)
+      - name: Generate Stats Card
         run: |
-          curl -sf "https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=gimeshli-a&theme=dracula" -o /tmp/profile.svg \
-            && grep -q "<svg" /tmp/profile.svg && mv /tmp/profile.svg assets/github-stats.svg \
-            || echo "::warning::profile-details download failed, keeping previous file"
+          python3 .github/scripts/stats_card.py "$USER_NAME" assets/github-stats.svg \
+            || echo "::warning::stats card generation failed, keeping previous file"
+
+      - name: Generate Project Cards
+        # One call per project: <owner/repo> <output> [description override]
+        run: |
+          python3 .github/scripts/repo_card.py "$USER_NAME/useful_tools" assets/repo-useful_tools.svg \
+            "Python toolbox for QA: test data & file generators, network, web, security and performance utilities." \
+            || echo "::warning::useful_tools card generation failed, keeping previous file"
+
+      - name: Generate Pac-Man Contribution Graph
+        id: pacman
+        continue-on-error: true
+        uses: abozanona/pacman-contribution-graph@v5.3.2
+        with:
+          github_user_name: ${{ env.USER_NAME }}
+          games: 'pacman'
+
+      - name: Copy Pac-Man SVGs into assets
+        if: steps.pacman.outcome == 'success'
+        run: |
+          for f in pacman-contribution-graph.svg pacman-contribution-graph-dark.svg; do
+            if [ -s "dist/$f" ]; then cp "dist/$f" "assets/$f"; else echo "::warning::dist/$f not found, keeping previous file"; fi
+          done
+          rm -rf dist
+
+      - name: Update "Last updated" date in README
+        run: |
+          sed -i -E "s/Last\+updated:\+[0-9]{2}\.[0-9]{2}\.[0-9]{4}/Last+updated:+$(date -u +%d.%m.%Y)/" README.md
 
       - name: Commit and Push changes
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add assets/*.svg
+          git add assets/*.svg README.md
           git diff --quiet && git diff --staged --quiet || (git commit -m "Update GitHub stats SVGs" && git push)

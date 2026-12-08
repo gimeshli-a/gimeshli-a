@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" viewBox="0 0 400 120" font-family="Segoe UI, Ubuntu, sans-serif" role="img" aria-label="repository">
+<rect x="0.5" y="0.5" width="399" height="119" rx="8" fill="#0d1117" stroke="#1f2a33"/>
+<path transform="translate(20 18)" fill="#8b949e" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/>
+<text x="44" y="31" font-size="16" font-weight="600" fill="#00fff7">useful_tools</text>
+<text x="20" y="58" font-size="12.5" fill="#c9d1d9">Python toolbox for QA: test data &amp; file generators,</text>
+<text x="20" y="76" font-size="12.5" fill="#c9d1d9">network, web, security and performance utilities.</text>
+<circle cx="26" cy="98" r="6" fill="#3572A5"/>
+<text x="38" y="102" font-size="12" fill="#8b949e">Python</text>
+<text x="120" y="102" font-size="12" fill="#8b949e">★ 0</text>
+<text x="165" y="102" font-size="12" fill="#8b949e">⑂ 0</text>
+</svg>
