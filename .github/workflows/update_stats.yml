@@ -74,6 +74,8 @@ jobs:
       - name: Update "Last updated" date in README
         run: |
           sed -i -E "s/Last\+updated:\+[0-9]{2}\.[0-9]{2}\.[0-9]{4}/Last+updated:+$(date -u +%d.%m.%Y)/" README.md
+          # Bump ?v= on local images so GitHub's image cache serves the fresh SVGs right away
+          sed -i -E "s#(assets/[a-z_-]+\.svg)\?v=[0-9]+#\1?v=$(date -u +%Y%m%d%H%M)#g" README.md
 
       - name: Commit and Push changes
         run: |
