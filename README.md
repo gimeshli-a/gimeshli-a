@@ -3,7 +3,7 @@
 </h1>
 
 <p align="center">
-  <img src="assets/bug-hunter-logo.svg?v=202612081115" height="20" alt="Bug Hunter" />
+  <img src="assets/bug-hunter-logo.svg?v=202612081117" height="20" alt="Bug Hunter" />
   <img src="https://img.shields.io/badge/QA_Automation-0D1117?style=flat-square&color=00FFF7&labelColor=0D1117" alt="QA Automation" />
   <img src="https://img.shields.io/badge/Manual_QA-0D1117?style=flat-square&color=00FFF7&labelColor=0D1117" alt="Manual QA" />
 </p>
@@ -25,24 +25,24 @@
 ---
 
 <p align="center">
-  <img src="assets/github-stats.svg?v=202612081115" height="160" alt="GitHub stats" />
-  <img src="assets/streak-stats.svg?v=202612081115" height="160" alt="streak stats" />
+  <img src="assets/github-stats.svg?v=202612081117" height="160" alt="GitHub stats" />
+  <img src="assets/streak-stats.svg?v=202612081117" height="160" alt="streak stats" />
 </p>
 
 <p align="center">
-  <img src="assets/activity-graph.svg?v=202612081115" width="100%" alt="activity graph" />
+  <img src="assets/activity-graph.svg?v=202612081117" width="100%" alt="activity graph" />
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/pacman-contribution-graph-dark.svg?v=202612081115">
-  <source media="(prefers-color-scheme: light)" srcset="assets/pacman-contribution-graph.svg?v=202612081115">
-  <img alt="pacman contribution graph" src="assets/pacman-contribution-graph.svg?v=202612081115">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/pacman-contribution-graph-dark.svg?v=202612081117">
+  <source media="(prefers-color-scheme: light)" srcset="assets/pacman-contribution-graph.svg?v=202612081117">
+  <img alt="pacman contribution graph" src="assets/pacman-contribution-graph.svg?v=202612081117">
 </picture>
 
 ---
 
 <p align="center">
-  <a href="https://github.com/gimeshli-a/useful_tools"><img src="assets/repo-useful_tools.svg?v=202612081115" alt="useful_tools" /></a>
+  <a href="https://github.com/gimeshli-a/useful_tools"><img src="assets/repo-useful_tools.svg?v=202612081117" alt="useful_tools" /></a>
 </p>
 
 ---
