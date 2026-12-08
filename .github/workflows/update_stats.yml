@@ -9,6 +9,8 @@ on:
       - main
     paths:
       - 'README.md'
+      - '.github/workflows/update_stats.yml'
+      - '.github/scripts/**'
 
 jobs:
   update-svgs:
@@ -24,15 +26,24 @@ jobs:
 
       - name: Download Streak Stats
         run: |
-          curl -s "https://streak-stats.demolab.com?user=gimeshli-a&locale=en&mode=daily&theme=dracula&hide_border=false&border_radius=5&order=3" -o assets/streak-stats.svg
+          # -f: on HTTP errors keep the previous SVG instead of saving an error page
+          curl -sf "https://streak-stats.demolab.com?user=gimeshli-a&locale=en&mode=daily&theme=dracula&hide_border=false&border_radius=5&order=3" -o /tmp/streak.svg \
+            && grep -q "<svg" /tmp/streak.svg && mv /tmp/streak.svg assets/streak-stats.svg \
+            || echo "::warning::streak-stats download failed, keeping previous file"
 
-      - name: Download Activity Graph
+      - name: Generate Activity Graph
+        # github-readme-activity-graph.vercel.app is disabled (HTTP 402), so render it ourselves
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          curl -s "https://github-readme-activity-graph.vercel.app/graph?username=gimeshli-a&radius=8&theme=noctis-minimus&area=true&order=5" -o assets/activity-graph.svg
+          python3 .github/scripts/activity_graph.py gimeshli-a assets/activity-graph.svg 31 \
+            || echo "::warning::activity graph generation failed, keeping previous file"
 
       - name: Download Profile Details (Alternative to Readme Stats)
         run: |
-          curl -s "https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=gimeshli-a&theme=dracula" -o assets/github-stats.svg
+          curl -sf "https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=gimeshli-a&theme=dracula" -o /tmp/profile.svg \
+            && grep -q "<svg" /tmp/profile.svg && mv /tmp/profile.svg assets/github-stats.svg \
+            || echo "::warning::profile-details download failed, keeping previous file"
 
       - name: Commit and Push changes
         run: |
