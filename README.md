@@ -3,7 +3,7 @@
 </h1>
 
 <p align="center">
-  <img src="assets/bug-hunter-logo.svg?v=202612081117" height="20" alt="Bug Hunter" />
+  <img src="assets/bug-hunter-logo.svg?v=202612091020" height="20" alt="Bug Hunter" />
   <img src="https://img.shields.io/badge/QA_Automation-0D1117?style=flat-square&color=00FFF7&labelColor=0D1117" alt="QA Automation" />
   <img src="https://img.shields.io/badge/Manual_QA-0D1117?style=flat-square&color=00FFF7&labelColor=0D1117" alt="Manual QA" />
 </p>
@@ -25,24 +25,24 @@
 ---
 
 <p align="center">
-  <img src="assets/github-stats.svg?v=202612081117" height="160" alt="GitHub stats" />
-  <img src="assets/streak-stats.svg?v=202612081117" height="160" alt="streak stats" />
+  <img src="assets/github-stats.svg?v=202612091020" height="160" alt="GitHub stats" />
+  <img src="assets/streak-stats.svg?v=202612091020" height="160" alt="streak stats" />
 </p>
 
 <p align="center">
-  <img src="assets/activity-graph.svg?v=202612081117" width="100%" alt="activity graph" />
+  <img src="assets/activity-graph.svg?v=202612091020" width="100%" alt="activity graph" />
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/pacman-contribution-graph-dark.svg?v=202612081117">
-  <source media="(prefers-color-scheme: light)" srcset="assets/pacman-contribution-graph.svg?v=202612081117">
-  <img alt="pacman contribution graph" src="assets/pacman-contribution-graph.svg?v=202612081117">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/pacman-contribution-graph-dark.svg?v=202612091020">
+  <source media="(prefers-color-scheme: light)" srcset="assets/pacman-contribution-graph.svg?v=202612091020">
+  <img alt="pacman contribution graph" src="assets/pacman-contribution-graph.svg?v=202612091020">
 </picture>
 
 ---
 
 <p align="center">
-  <a href="https://github.com/gimeshli-a/useful_tools"><img src="assets/repo-useful_tools.svg?v=202612081117" alt="useful_tools" /></a>
+  <a href="https://github.com/gimeshli-a/useful_tools"><img src="assets/repo-useful_tools.svg?v=202612091020" alt="useful_tools" /></a>
 </p>
 
 ---
@@ -62,7 +62,7 @@
 <br>
 
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Share+Tech+Mono&size=16&duration=5000&pause=1500&color=8EF0FF&center=true&vCenter=true&width=450&height=30&lines=Success:+Profile+synchronized.;Last+updated:+08.12.2026;System+idle." alt="status" />
+  <img src="https://readme-typing-svg.herokuapp.com?font=Share+Tech+Mono&size=16&duration=5000&pause=1500&color=8EF0FF&center=true&vCenter=true&width=450&height=30&lines=Success:+Profile+synchronized.;Last+updated:+09.12.2026;System+idle." alt="status" />
 </p>
 
 <br>
